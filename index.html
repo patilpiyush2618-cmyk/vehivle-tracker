@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GateWatch AI - Live Vehicle Entry Command Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation / Status Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <circle cx="12" cy="11" r="3"/>
+                </svg>
+            </div>
+            <div>
+                <h1>GateWatch AI</h1>
+                <p style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;">Vehicle Entry Command Center</p>
+            </div>
+        </div>
+        
+        <div class="system-status">
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span id="system-status-text">CCTV MOCK ONLINE</span>
+            </div>
+            <div class="live-clock" id="live-clock">17:55:46</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- KPI Metrics Grid -->
+        <section class="kpi-grid" aria-label="Key Performance Indicators">
+            <div class="kpi-card kpi-total">
+                <div class="kpi-info">
+                    <span class="kpi-label">Total Entries</span>
+                    <span class="kpi-value" id="count-total">0</span>
+                </div>
+                <div class="kpi-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="9" y1="3" x2="9" y2="21"/>
+                        <line x1="15" y1="3" x2="15" y2="21"/>
+                        <line x1="3" y1="9" x2="21" y2="9"/>
+                        <line x1="3" y1="15" x2="21" y2="15"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="kpi-card kpi-2w">
+                <div class="kpi-info">
+                    <span class="kpi-label">Two Wheelers</span>
+                    <span class="kpi-value" id="count-2w">0</span>
+                </div>
+                <div class="kpi-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="5.5" cy="17.5" r="2.5"/>
+                        <circle cx="18.5" cy="17.5" r="2.5"/>
+                        <path d="M15 17.5H8.5"/>
+                        <path d="M16.5 15.5L14 9h-4L7.5 15.5"/>
+                        <path d="M12 9v4.5"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="kpi-card kpi-4w">
+                <div class="kpi-info">
+                    <span class="kpi-label">Four Wheelers</span>
+                    <span class="kpi-value" id="count-4w">0</span>
+                </div>
+                <div class="kpi-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                        <circle cx="7" cy="17" r="2"/>
+                        <circle cx="17" cy="17" r="2"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="kpi-card kpi-heavy">
+                <div class="kpi-info">
+                    <span class="kpi-label">Heavy Vehicles</span>
+                    <span class="kpi-value" id="count-heavy">0</span>
+                </div>
+                <div class="kpi-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="14" y="8" width="8" height="8" rx="1"/>
+                        <path d="M14 12H2v4a2 2 0 0 0 2 2h8"/>
+                        <path d="M2 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6"/>
+                        <circle cx="6" cy="18" r="2"/>
+                        <circle cx="18" cy="18" r="2"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Workspace Grid -->
+        <div class="dashboard-grid">
+            
+            <!-- Left Column: Camera Feed & Form Controls -->
+            <div class="sidebar">
+                
+                <!-- CCTV Surveillance Panel -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                <circle cx="12" cy="13" r="4"/>
+                            </svg>
+                            Live Gate CCTV
+                        </h2>
+                        <select id="camera-select" class="form-input" style="width: auto; padding: 0.15rem 0.5rem; font-size: 0.75rem; border-color: rgba(255,255,255,0.05); background: rgba(0,0,0,0.3);">
+                            <option value="mock">SIMULATED FEED</option>
+                        </select>
+                    </div>
+                    
+                    <div class="cctv-container">
+                        <!-- Simulated Grid & Lasers -->
+                        <div class="cctv-static"></div>
+                        <div class="scan-laser" id="scan-laser"></div>
+                        <div class="cctv-crosshair"></div>
+                        
+                        <!-- CCTV UI overlays -->
+                        <div class="cctv-overlay">
+                            <div class="cctv-overlay-top">
+                                <div class="rec-indicator">
+                                    <div class="rec-dot"></div>
+                                    <span>LIVE</span>
+                                </div>
+                                <span class="cctv-cam-id" id="cctv-cam-id">CAM-GATEWAY01</span>
+                            </div>
+                            <div class="cctv-overlay-bottom">
+                                <span style="font-family: monospace; font-size: 0.75rem; color: var(--text-secondary); background: rgba(0,0,0,0.6); padding: 0.15rem 0.4rem; border-radius: 3px;" id="cctv-timestamp">2026-08-24 17:55:46</span>
+                                <span style="font-family: monospace; font-size: 0.75rem; color: var(--accent-cyan); font-weight: bold; background: rgba(0,0,0,0.6); padding: 0.15rem 0.4rem; border-radius: 3px;" id="cctv-fps">30 FPS</span>
+                            </div>
+                        </div>
+
+                        <!-- Plate Bounding Box HUD -->
+                        <div class="cctv-bounding-box" id="cctv-hud">
+                            <div class="cctv-bounding-label" id="cctv-hud-label">Scanning Plate...</div>
+                        </div>
+                        
+                        <!-- Live Webcam Video element -->
+                        <video id="webcam-feed" class="cctv-stream" autoplay playsinline style="display: none;"></video>
+                        
+                        <!-- Fallback / Simulated canvas feed animation -->
+                        <canvas id="mock-feed-canvas" class="cctv-stream" width="640" height="400"></canvas>
+                        
+                        <!-- Capture frame conversion hidden canvas -->
+                        <canvas id="capture-canvas" style="display: none;" width="640" height="480"></canvas>
+                    </div>
+
+                    <div class="camera-controls">
+                        <button class="btn" id="btn-toggle-camera">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 7l-7 5 7 5V7z"/>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                            </svg>
+                            Use Webcam
+                        </button>
+                        <button class="btn btn-primary" id="btn-capture">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            Capture Photo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Registration Entry Form -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10 9 9 9 8 9"/>
+                            </svg>
+                            Vehicle Entry Log
+                        </h2>
+                    </div>
+
+                    <!-- Heavy Vehicle Danger Banner (Auto alerts in JS) -->
+                    <div class="alert-card" id="heavy-vehicle-alert" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        <span>Heavy Vehicle Detected! Confirm safety guidelines.</span>
+                    </div>
+
+                    <form id="entry-form" onsubmit="return false;">
+                        
+                        <!-- Snapshot display inside form -->
+                        <div class="form-group">
+                            <span class="form-label">Captured Image Snapshot</span>
+                            <div class="form-snapshot-preview" id="form-snapshot-container">
+                                <img src="" alt="Snapshot Preview" id="form-snapshot-img" class="form-snapshot-img" style="display: none;">
+                                <div class="form-snapshot-placeholder" id="form-snapshot-placeholder">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                        <circle cx="12" cy="13" r="4"/>
+                                    </svg>
+                                    <span>No vehicle photo captured</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Selector -->
+                        <div class="form-group">
+                            <span class="form-label">Vehicle Category</span>
+                            <div class="category-selector" id="form-category-grid">
+                                <div class="cat-card active" data-category="2-wheeler">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="5.5" cy="17.5" r="2.5"/>
+                                        <circle cx="18.5" cy="17.5" r="2.5"/>
+                                        <path d="M15 17.5H8.5"/>
+                                        <path d="M16.5 15.5L14 9h-4L7.5 15.5"/>
+                                        <path d="M12 9v4.5"/>
+                                    </svg>
+                                    <span>2-Wheeler</span>
+                                </div>
+                                <div class="cat-card" data-category="4-wheeler">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                                        <circle cx="7" cy="17" r="2"/>
+                                        <circle cx="17" cy="17" r="2"/>
+                                    </svg>
+                                    <span>4-Wheeler</span>
+                                </div>
+                                <div class="cat-card" data-category="heavy">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="14" y="8" width="8" height="8" rx="1"/>
+                                        <path d="M14 12H2v4a2 2 0 0 0 2 2h8"/>
+                                        <path d="M2 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6"/>
+                                        <circle cx="6" cy="18" r="2"/>
+                                        <circle cx="18" cy="18" r="2"/>
+                                    </svg>
+                                    <span>Heavy</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Number Plate Input -->
+                        <div class="form-group">
+                            <label for="vehicle-plate" class="form-label">Vehicle Plate / Number</label>
+                            <input type="text" id="vehicle-plate" class="form-input form-input-code" placeholder="E.g., MH-12-AB-1234" required autocomplete="off">
+                        </div>
+
+                        <!-- Driver Name / Comments -->
+                        <div class="form-group">
+                            <label for="driver-name" class="form-label">Driver / Operator Name</label>
+                            <input type="text" id="driver-name" class="form-input" placeholder="Enter driver name (Optional)">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gate-status" class="form-label">Status Context</label>
+                            <select id="gate-status" class="form-input">
+                                <option value="ENTRY">ENTRY (Entering Gate)</option>
+                                <option value="EXIT">EXIT (Leaving Gate)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="entry-notes" class="form-label">Special Purpose / Notes</label>
+                            <input type="text" id="entry-notes" class="form-input" placeholder="E.g., Logistics delivery, Visitor, Staff">
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-block" style="margin-top: 0.5rem;" id="btn-submit-entry">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Log Vehicle Entry
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Graphs and Table Log Registry -->
+            <div class="main-content">
+                
+                <!-- Metrics and Category Breakdown -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"/>
+                                <line x1="12" y1="20" x2="12" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="14"/>
+                            </svg>
+                            Traffic Analytics
+                        </h2>
+                    </div>
+
+                    <div class="chart-container">
+                        <!-- Doughnut Chart Canvas/SVG -->
+                        <svg class="chart-svg" id="traffic-chart">
+                            <circle class="chart-circle-bg" cx="65" cy="65" r="50"></circle>
+                            <!-- Circle segments will be dynamically updated by Javascript -->
+                            <circle class="chart-segment" id="segment-2w" cx="65" cy="65" r="50" stroke="var(--accent-emerald)" stroke-dasharray="0 314.16" stroke-dashoffset="0"></circle>
+                            <circle class="chart-segment" id="segment-4w" cx="65" cy="65" r="50" stroke="var(--accent-cyan)" stroke-dasharray="0 314.16" stroke-dashoffset="0"></circle>
+                            <circle class="chart-segment" id="segment-heavy" cx="65" cy="65" r="50" stroke="var(--accent-amber)" stroke-dasharray="0 314.16" stroke-dashoffset="0"></circle>
+                        </svg>
+                        
+                        <div class="chart-center-text">
+                            <span class="chart-center-val" id="chart-center-val">0</span>
+                            <span class="chart-center-lbl">Total Logs</span>
+                        </div>
+
+                        <!-- Chart Legends -->
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-dot legend-dot-2w"></div>
+                                <span>Two-Wheelers</span>
+                                <span class="legend-val" id="legend-2w-val">0% (0)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot legend-dot-4w"></div>
+                                <span>Four-Wheelers</span>
+                                <span class="legend-val" id="legend-4w-val">0% (0)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot legend-dot-heavy"></div>
+                                <span>Heavy Vehicles</span>
+                                <span class="legend-val" id="legend-heavy-val">0% (0)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Registry Table Log -->
+                <div class="panel" style="flex-grow: 1;">
+                    <div class="panel-header" style="margin-bottom: 0;">
+                        <h2 class="panel-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="8" y1="6" x2="21" y2="6"/>
+                                <line x1="8" y1="12" x2="21" y2="12"/>
+                                <line x1="8" y1="18" x2="21" y2="18"/>
+                                <line x1="3" y1="6" x2="3.01" y2="6"/>
+                                <line x1="3" y1="12" x2="3.01" y2="12"/>
+                                <line x1="3" y1="18" x2="3.01" y2="18"/>
+                            </svg>
+                            Live Gate Records
+                        </h2>
+                        
+                        <button class="btn" id="btn-export-csv" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Export CSV
+                        </button>
+                    </div>
+
+                    <!-- Search and Filtering tools -->
+                    <div class="control-bar" style="margin-top: 1rem;">
+                        <div class="search-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <input type="text" id="search-plate" class="form-input" placeholder="Search vehicle plate...">
+                        </div>
+                        
+                        <div class="filter-group">
+                            <button class="btn btn-filter active" data-filter="all">All Logs</button>
+                            <button class="btn btn-filter" data-filter="2-wheeler">2-Wheelers</button>
+                            <button class="btn btn-filter" data-filter="4-wheeler">4-Wheelers</button>
+                            <button class="btn btn-filter" data-filter="heavy">Heavy</button>
+                        </div>
+                    </div>
+
+                    <!-- Table component -->
+                    <div class="table-container">
+                        <table class="logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Snapshot</th>
+                                    <th>Vehicle Number</th>
+                                    <th>Category</th>
+                                    <th>Driver / Context</th>
+                                    <th>Registered Date/Time</th>
+                                    <th>Status</th>
+                                    <th style="width: 100px; text-align: center;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logs-tbody">
+                                <!-- Data rows injected by javascript -->
+                            </tbody>
+                        </table>
+                        
+                        <!-- Empty state visual placeholder -->
+                        <div class="empty-state" id="empty-state-placeholder" style="display: none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21 15 16 10 5 21"/>
+                            </svg>
+                            <p>No vehicle records detected. Capture or add records to begin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Record Detail Lightbox Modal -->
+    <div class="modal-overlay" id="detail-modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title-text">Vehicle Registry Details</h3>
+                <button class="modal-close" id="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-img-container">
+                    <img src="" alt="Enlarged vehicle capture" class="modal-img" id="modal-vehicle-img">
+                </div>
+                
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Vehicle Plate</span>
+                        <span class="detail-value detail-plate" id="modal-detail-plate">MH-12-AB-1234</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Vehicle Category</span>
+                        <span class="detail-value" id="modal-detail-category">Heavy Vehicle</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Date & Time</span>
+                        <span class="detail-value" id="modal-detail-time">2026-08-24 17:55:46</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Driver / Operator</span>
+                        <span class="detail-value" id="modal-detail-driver">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Status Mode</span>
+                        <span class="detail-value" id="modal-detail-status">ENTRY</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Special Purpose / Notes</span>
+                        <span class="detail-value" id="modal-detail-notes">-</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary btn-block" id="btn-modal-close-action">Close Details</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
